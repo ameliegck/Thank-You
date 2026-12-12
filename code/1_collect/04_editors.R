@@ -3,12 +3,7 @@ rm(list = ls())
 if (!require("pacman")) install.packages("pacman")
 pacman::p_load(data.table, ggplot2, openxlsx, readxl, dplyr, fuzzyjoin, stringi)
 
-if(Sys.info()["user"] %in% c("Amelie.Grosenick")){
-  path_wd <- c("D:/Projektfolder1 (Miethe, Grosenick)/zz_AmelieMisc/")
-  path_data <- c("D:/Projektfolder1 (Miethe, Grosenick)/zz_AmelieMisc/thankyou/data/")
-}
-
-setwd(path_wd)
+source("config.R")   # paths (see README); run from the main folder of this repository
 
 
 ###############################

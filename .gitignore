@@ -1,1 +1,24 @@
-Iaria_model_pred_cits/predicted_citation_all.pkl
+# local paths
+config_local.R
+config_local.py
+
+# data and results (licensed / large, kept outside the repository)
+data/
+output/
+*.RData
+*.rds
+*.csv
+*.xlsx
+*.xls
+*.pkl
+*.npy
+*.joblib
+*.png
+
+# R / Python / editors
+.Rproj.user/
+.Rhistory
+.RData
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

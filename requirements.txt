@@ -1,0 +1,17 @@
+pandas
+numpy
+scipy
+scikit-learn
+sentence-transformers
+umap-learn
+matplotlib
+seaborn
+wordcloud
+nltk
+pyreadr
+openai
+selenium
+webdriver-manager
+tqdm
+PyPDF2
+joblib

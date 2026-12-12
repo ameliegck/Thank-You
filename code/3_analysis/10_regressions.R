@@ -3,14 +3,7 @@ rm(list = ls())
 if(!require("pacman")) install.packages("pacman")
 pacman::p_load(data.table, tidyr, fixest, readr, readxl, ggplot2, RColorBrewer, stringr, stringi, stringdist, igraph) # add any packages here
 
-if(Sys.info()["user"] %in% c("Amelie.Grosenick")){
-  path_wd <- c("D:/Projektfolder1 (Miethe, Grosenick)/zz_AmelieMisc/")
-  path_data <- c("D:/Projektfolder1 (Miethe, Grosenick)/zz_AmelieMisc/thankyou/data/")
-  path_plots <- c("D:/Projektfolder1 (Miethe, Grosenick)/zz_AmelieMisc/thankyou/output/")
-  
-}
-
-setwd(path_wd)
+source("config.R")   # paths (see README); run from the main folder of this repository
 
 
 # pretty color #d62728

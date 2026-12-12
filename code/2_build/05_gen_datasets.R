@@ -3,14 +3,7 @@ rm(list = ls())
 if(!require("pacman")) install.packages("pacman")
 pacman::p_load(data.table, tidyr, readr, readxl, ggplot2, RColorBrewer, stringr, stringi, stringdist, igraph, openxlsx) # add any packages here
 
-if(Sys.info()["user"] %in% c("Amelie.Grosenick")){
-  path_wd <- c("D:/Projektfolder1 (Miethe, Grosenick)/zz_AmelieMisc/")
-  path_data <- c("D:/Projektfolder1 (Miethe, Grosenick)/zz_AmelieMisc/thankyou/data/")
-  path_plots <- c("D:/Projektfolder1 (Miethe, Grosenick)/zz_AmelieMisc/thankyou/output/")
-  
-}
-
-setwd(path_wd)
+source("config.R")   # paths (see README); run from the main folder of this repository
 set.seed(1202)
 
 #
@@ -895,14 +888,10 @@ uniqueN(dt_paper_level$paper_id)
 dt_paper_level <- unique(merge(dt_paper_level, unique(to_merge[,c("title_paper", "publication_year", "abstract", "author_keywords", "keywords_plus")]), by = c("title_paper", "publication_year"), all.x = T))
 uniqueN(dt_paper_level$paper_id)
 
-# add fields classification based on keywords and abstracts and titles (done in classify_fields_from_wos_papers.ipynb)
-fields <- fread(paste0(path_data, "gen/papers_fields_classification.csv"))
+# the field of each paper is added in 07_merge_fields.R, after it has been
+# classified in 06_classify_fields.ipynb (which needs dt_paper_level from here)
 
-dt_paper_level <- unique(merge(dt_paper_level, unique(fields[,c("paper_id", "field_label")]), by = c("paper_id"), all.x = T))
-setnames(dt_paper_level, "field_label", "field")
-
-
-rm(to_merge, wos_data, fields)
+rm(to_merge, wos_data)
 
 
 # turn author-level data into paper level data
